@@ -2,9 +2,10 @@
 
 REST API for the PizzaHub pizza ordering & delivery platform.
 
-- **Live API:** https://YOUR-SERVER.vercel.app
-- **Live site:** https://YOUR-CLIENT.vercel.app
-- **Client repo:** https://github.com/SaifulIslam48/pizzahub-client · **Server repo:** https://github.com/SaifulIslam48/pizzahub-server
+- **Live site:** https://pizzahub-client-hazel.vercel.app
+- **Client repository:** https://github.com/SaifulIslam48/pizzahub-client
+- **Server repository:** https://github.com/SaifulIslam48/pizzahub-server
+- **Server (live API):** https://pizzahub-new-server.onrender.com
 
 ## Important features
 - JWT verification middleware (`verifyJWT`) + role middleware (`requireRole`): **401** for missing/invalid/expired tokens, **403** for wrong role or blocked user
