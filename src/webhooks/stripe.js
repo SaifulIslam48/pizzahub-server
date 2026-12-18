@@ -14,7 +14,7 @@ async function activate({ vendorId, sessionId, subscriptionId, amount, currency 
   const users = await col("user"), tx = await col("transactions");
   const sub = await stripe.subscriptions.retrieve(subscriptionId);
   await users.updateOne({ _id: oid(vendorId) }, { $set: { subscriptionPlan: "premium", subscriptionExpiresAt: periodEnd(sub) } });
-  await (await tx()).updateOne(
+  await tx.updateOne(
     { stripeSessionId: sessionId },
     { $set: { status: "paid", stripeSubscriptionId: subscriptionId, amount, currency, paidAt: new Date() },
       $setOnInsert: { vendorId: oid(vendorId), plan: "premium", createdAt: new Date() } },
