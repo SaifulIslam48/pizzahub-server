@@ -22,7 +22,7 @@ router.post("/", verifyJWT, upload.single("image"), ah(async (req, res) => {
       const r = await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API_KEY}`, { method: "POST", body: fd });
       data = await r.json().catch(() => null);
       if (r.ok && data?.success) break;
-      const maintenance = data?.error?.code === 100 || /maintenance/i.test(String(data?.error?.message || ""));
+      const maintenance = [100, 111].includes(data?.error?.code) || /maintenance/i.test(String(data?.error?.message || ""));
       if (attempt === 3) throw new HttpError(maintenance ? 503 : 502, maintenance ? "ImgBB is temporarily down for maintenance. Please wait a few minutes and try again." : "Image upload failed. Please try again.");
     } catch (e) {
       if (e instanceof HttpError) throw e;
